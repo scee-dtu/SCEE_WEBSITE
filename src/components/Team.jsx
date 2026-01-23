@@ -4,7 +4,6 @@ import { teamAdministrative, teamSenior } from "./utils/constants";
 import { Faculty, group } from "../assets/image";
 
 const Team = () => {
-  const [activeTab, setActiveTab] = useState("administrative"); // default tab
 
   return (
     <div className="relative min-h-screen flex flex-col items-center text-white overflow-hidden">
@@ -40,63 +39,12 @@ const Team = () => {
         <p className="text-lg text-gray-300">Faculty Advisor, SCEE - DTU</p>
       </div>
 
-      {/* Tabs */}
-      <div className="relative z-10 flex gap-6 mt-12">
-        <button
-          onClick={() => setActiveTab("administrative")}
-          className={`px-6 py-2 rounded-full text-lg font-semibold transition-all duration-300 ${
-            activeTab === "administrative"
-              ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg scale-105"
-              : "bg-white/10 text-gray-300 hover:bg-white/20"
-          }`}
-        >
-          Administrative Council
-        </button>
-
-        <button
-          onClick={() => setActiveTab("senior")}
-          className={`px-6 py-2 rounded-full text-lg font-semibold transition-all duration-300 ${
-            activeTab === "senior"
-              ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg scale-105"
-              : "bg-white/10 text-gray-300 hover:bg-white/20"
-          }`}
-        >
-          Senior Council
-        </button>
-      </div>
-
       {/* Team Section */}
       <div className="relative z-10 w-full py-16 flex flex-col items-center px-6">
-        {activeTab === "administrative" && (
-          <>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-14 
-              bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Administrative Council
-            </h1>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14 max-w-7xl w-full">
-              {teamAdministrative.map((member, index) => (
-                <div
-                  key={index}
-                  className="group relative transform transition-all duration-500 hover:scale-105 hover:-translate-y-3"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 via-purple-500/20 to-pink-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                  <TeamCard
-                    img={member.photo}
-                    name={member.name}
-                    role={member.position}
-                    className="relative bg-white/10 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20 group-hover:border-cyan-400/50 transition duration-500 p-4"
-                  />
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
-        {activeTab === "senior" && (
           <>
             <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-14 
               bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
-              Senior Council
+              Adminstrative Council 
             </h1>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14 max-w-7xl w-full">
               {teamSenior.map((member, index) => (
@@ -115,7 +63,6 @@ const Team = () => {
               ))}
             </div>
           </>
-        )}
       </div>
     </div>
   );
