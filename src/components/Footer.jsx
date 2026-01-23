@@ -47,7 +47,7 @@ const Footer = () => {
         © {new Date().getFullYear()} SCEE, DTU. All Rights Reserved.
         <br />
         <span className="text-white/70">
-          🚀 Made with ❤️ by{" "}
+           Made with ❤️ by{" "}
           <a
             href="https://www.linkedin.com/in/param-gupta-9206092b9/" 
             target="_blank"
