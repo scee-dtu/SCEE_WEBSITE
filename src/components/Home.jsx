@@ -53,7 +53,7 @@ const Home = () => {
               🔔 Announcements
             </h4>
             <p className="mt-3 text-lg md:text-xl font-medium text-cyan-200 animate-pulse">
-              🌟 Parichay 2025 – Coming Soon!
+              🌟 Aarambh 2026 – Coming Soon!
             </p>
           </div>
         </div>
