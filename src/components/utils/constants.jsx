@@ -39,142 +39,84 @@ import {
   VIVEK,
 } from "../../assets/image";
 
-export const teamAdministrative = [
-  {
-    photo: Himanshu,
-    name: "Himanshu Prajapati",
-    position: "President",
-  },
-  {
-    photo: SiddharthMavi,
-    name: "Siddharth Mavi",
-    position: "Vice President",
-  },
-  {
-    photo: Chirag,
-    name: "Chirag Jha",
-    position: "Vice President",
-  },
-  {
-    photo: Anusha,
-    name: "Anusha Tageja",
-    position: "General Secretary",
-  },
-  {
-    photo: Shivang,
-    name: "Shivang Dwivedi",
-    position: "General Secretary",
-  },
-  {
-    photo: Lakshya,
-    name: "Lakshaye",
-    position: "Secretary",
-  },
-  
-];
-export const teamSenior=[
-  {
-    photo: Abhishek,
-    name: "Abhishek Jangid",
-    position: "Coordinator",
-  },
+export const teamSenior = [
   {
     photo: Ritvik,
     name: "Ritvik Mohan Sinha",
-    position: "Coordinator",
-  },
-  {
-    photo: Kushagra,
-    name: "Kushagra Bhardwaj",
-    position: "Treasurer",
-  },
-  {
-    photo: Trilok,
-    name: "Trilokendra Singh",
-    position: "Treasurer",
-  },
-  {
-    photo: Akansha,
-    name: "Akansha Sethi",
-    position: "Joint Coordinator",
+    position: "President",
   },
   {
     photo: Sahil,
     name: "Sahil Singh",
-    position: "Joint Coordinator",
+    position: "Vice President",
   },
   {
-    photo: Siddhant,
-    name: "Siddhant Singh",
-    position: "Joint Treasurer",
+    photo: Akansha,
+    name: "Akansha Sethi",
+    position: "Vice President",
   },
   {
-    photo: Salman,
-    name: "Salman",
-    position: "Joint Treasurer",
-  },
-  {
-    photo: Lakshay,
-    name: "Lakshay Bansal",
-    position: "Director of Design",
-  },
-  {
-    photo: Priyam,
-    name: "Priyam Simalti",
-    position: "Director of Design",
-  },
-  {
-    photo: Khush,
-    name: "Khush Chawla",
-    position: "Director of Content",
-  },
-  {
-    photo: Anjan,
-    name: "Anjan Anand",
-    position: "Director of Content",
+    photo: Abhishek,
+    name: "Abhishek Kumar Jangid",
+    position: "Treasurer",
   },
   {
     photo: Madhav,
     name: "Madhav Tiwari",
-    position: "Director of Logistics",
+    position: "Joint Treasurer",
   },
   {
-    photo: Arun,
-    name: "Arun Tiwari",
-    position: "Director of Logistics",
+    photo: Siddhant,
+    name: "Siddhant Singh",
+    position: "General Secretary",
   },
   {
-    photo: VIVEK,
-    name: "Vivek",
-    position: "Director of Public Relations",
-  },
-  {
-    photo: Boby,
-    name: "Boby",
-    position: "Director of Public Relations",
+    photo: Trilok,
+    name: "Trilokendra Singh",
+    position: "General Secretary",
   },
   {
     photo: Naman,
     name: "Naman Gupta",
+    position: "Joint Secretary",
+  },
+  {
+    photo: Khush,
+    name: "Khush Chawla",
+    position: "Joint Secretary",
+  },
+  {
+    photo: Salman,
+    name: "Salman",
     position: "Director of Corporate Affairs",
   },
   {
-    photo: Akshat,
-    name: "Akshat Bhatia",
-    position: "Director of Corporate Affairs",
+    photo: Boby,
+    name: "Boby",
+    position: "Director of Logistics and PR",
   },
   {
-    photo: Abhishek_Mishra,
-    name: "Abhishek Kumar Mishra",
-    position: "Director of Research Activities",
+    photo: Priyam,
+    name: "Priyam Simalti",
+    position: "Director of Content and Design",
+  },
+  {
+    photo: Lakshay,
+    name: "Lakshay Bansal",
+    position: "Director of Content and Design",
   },
   {
     photo: Samarbir,
     name: "Samarbir Singh",
     position: "Director of Research Activities",
   },
+  {
+    photo: Abhishek_Mishra,
+    name: "Abhishek Kumar Mishra",
+    position: "Director of Research Activities",
+  },
+];
 
-]
 
 // Events
 export const parichay = [Parichay1, Parichay2, Parichay3];
