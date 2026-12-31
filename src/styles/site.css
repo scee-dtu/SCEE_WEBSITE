@@ -1429,7 +1429,8 @@ button:focus-visible {
   .about .ph2 {
     position: relative;
     top: 0;
-    max-width: 340px;
+    max-width: 100%;
+    width: 100%;
   }
   .stats {
     grid-template-columns: 1fr 1fr;
@@ -4304,5 +4305,235 @@ body:has(.dr.on) .civi-wake {
   }
   .nl-ext {
     margin-left: 0;
+  }
+}
+
+
+/* ==========================================================================
+   MOBILE VIEWING POLISH (<= 768px & <= 520px)
+   ========================================================================== */
+.door.d4 {
+  background: radial-gradient(90% 70% at 50% 100%, #1c243a, #090d18);
+}
+
+html,
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding-inline: 18px;
+  }
+
+  .band {
+    padding-block: 64px;
+  }
+
+  .sh {
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  /* Hero breathing room & chip positioning */
+  .hero .hgrid {
+    gap: 28px;
+    padding-top: 96px;
+    padding-bottom: 42px;
+  }
+
+  .hero .kick {
+    gap: 6px 12px;
+    font-size: 10px;
+  }
+
+  .hero .cta {
+    gap: 10px;
+  }
+
+  .hero .cta .btn {
+    padding: 13px 20px;
+    font-size: 13.5px;
+  }
+
+  .hero .chipf {
+    padding: 8px 12px;
+  }
+
+  .hero .chipf b {
+    font-size: 15px;
+  }
+
+  .hero .chipf small {
+    font-size: 10px;
+  }
+
+  /* Four Pillars cards compact & crisp on mobile */
+  .door {
+    min-height: 290px;
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .door h3 {
+    font-size: 28px;
+  }
+
+  /* Stats & metrics */
+  .stats {
+    gap: 20px 16px;
+  }
+
+  /* Flagship cards */
+  .vg {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .card .kp {
+    gap: 14px;
+  }
+
+  /* Collaborations list */
+  .xl button {
+    gap: 12px;
+    padding: 16px 6px;
+  }
+
+  .xl h3 {
+    font-size: 18px;
+  }
+
+  .xl .r,
+  .xl .d {
+    font-size: 12px;
+  }
+
+  /* Contact & Newsletters */
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-form {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .nl-featured {
+    padding: 18px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+
+  .nl-feat-cover {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .nl-actions .btn,
+  .nl-card-actions .btn {
+    min-height: 42px;
+    justify-content: center;
+  }
+
+  /* Civi bubble & menu fit cleanly inside mobile viewport */
+  .civi-bubble,
+  .civi-menu {
+    max-width: calc(100vw - 28px);
+  }
+
+  /* Dossier drawer full-width friendly */
+  .dr {
+    width: 100vw;
+    max-width: 100vw;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Crisp 2-column Senior Council grid on phones */
+  .council-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .member-card {
+    border-radius: 16px;
+  }
+
+  .member-card .info {
+    padding: 11px 12px 13px;
+  }
+
+  .member-card h3 {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .member-card .pos {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  /* Filter pills horizontal scroll without overflow */
+  .filt {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .filt::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filt button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* Marquee tighter spacing on narrow screens */
+  .logos .it {
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .logos .org-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  /* Hide oversized footer gaps on small phones */
+  .ct .row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ft {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  /* Newsletter actions stacked cleanly */
+  .nl-actions {
+    flex-direction: column;
+  }
+
+  .nl-actions .btn {
+    width: 100%;
+  }
+
+  /* Hero portrait arch fits cleanly */
+  .hero .arch {
+    max-width: 100%;
   }
 }
