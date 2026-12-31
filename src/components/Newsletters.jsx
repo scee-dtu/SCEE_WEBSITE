@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { NEWSLETTER_DRIVE_URL, NEWSLETTERS } from "../data/sceeData";
+import { NEWSLETTERS } from "../data/sceeData";
 import {
   ConstellationCanvas,
   Counter,
@@ -171,30 +171,6 @@ const Newsletters = () => {
                 </div>
               </article>
             ))}
-          </div>
-
-          {/* ==================== EARLIER ARCHIVE (DRIVE) ==================== */}
-          <div className="nl-drive rv">
-            <div>
-              <div className="lab mono" style={{ marginBottom: 10 }}>
-                03 <b>/</b> Legacy Vault
-              </div>
-              <h3>Earlier Manthan editions on Google Drive</h3>
-              <p>
-                Looking for newsletters published before 2026? Access the society&apos;s
-                complete historical newsletter folder directly on Google Drive.
-              </p>
-            </div>
-            <Magnetic>
-              <a
-                className="btn l"
-                href={NEWSLETTER_DRIVE_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open Drive Archive <span className="ar">↗</span>
-              </a>
-            </Magnetic>
           </div>
         </div>
       </section>

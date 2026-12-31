@@ -987,9 +987,6 @@ export const SENIOR_COUNCIL = [
 // ============================================================================
 // Newsletters — Manthan (Chronological: Past → Present)
 // ============================================================================
-export const NEWSLETTER_DRIVE_URL =
-  "https://drive.google.com/drive/folders/1kdh0iPLOtjlE85A-rMcMn594KBodKoFR";
-
 export const NEWSLETTERS = [
   {
     id: "feb-2026-aravallis",
