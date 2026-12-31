@@ -93,9 +93,9 @@ export const RETROSPECT_LETTER = {
       photo: "/media/faculty/mr-prateek-saini.jpg",
     },
     {
-      name: "Ritvik Mohan Sinha",
-      role: "President, SCEE-DTU · 2025–26",
-      photo: "/media/achievements/ritvik-sinha.jpg",
+      name: "Chitra Garg",
+      role: "President, SCEE-DTU · 2026–27",
+      photo: "/media/council/chitra-garg.jpg",
     },
   ],
 };
