@@ -1,11 +1,7 @@
-import { useState } from 'react'
-import './App.css'
-import Body from './components/Body'
+import Body from "./components/Body";
 
 function App() {
- return(
-  <Body />
- )
+  return <Body />;
 }
 
-export default App
+export default App;

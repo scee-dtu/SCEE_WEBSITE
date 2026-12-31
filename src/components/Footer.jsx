@@ -1,62 +1,99 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { SOCIETY_INFO } from "../data/sceeData";
+import { ConstellationCanvas, Magnetic, SplitText } from "./ui/MotionPrimitives";
 
 const Footer = () => {
+  const [copied, setCopied] = useState(false);
+  const [clock, setClock] = useState("");
+
+  useEffect(() => {
+    const update = () => {
+      try {
+        setClock(
+          `New Delhi · ${new Date().toLocaleTimeString("en-GB", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+          })} IST`
+        );
+      } catch {
+        setClock("New Delhi · IST");
+      }
+    };
+    update();
+    const id = setInterval(update, 20000);
+    return () => clearInterval(id);
+  }, []);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SOCIETY_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <footer className="relative bg-black text-white border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        {/* Left Section - Logo & About */}
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">
-            <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              SCEE
-            </span>
-          </h2>
-          <p className="text-white/70 text-sm leading-relaxed">
-            Society for Civil and Environmental Engineers <br />
-            at Delhi Technological University
-          </p>
+    <footer className="band ct" id="contact">
+      <ConstellationCanvas count={130} color="201,169,110" />
+      <div className="wrap">
+        <div className="lab mono">Correspondence</div>
+        <h2>
+          <SplitText text="Let’s build" />
+          <br />
+          <i className="s grad">lasting impact.</i>
+        </h2>
+        <p className="ct-sub rv">
+          Open to academic collaborations, institutional partnerships, sponsorships,
+          alumni mentorship, and technical initiatives at Delhi Technological University.
+        </p>
+
+        <div className="row rv d1">
+          <Magnetic>
+            <a className="btn l" href={`mailto:${SOCIETY_INFO.email}`}>
+              {SOCIETY_INFO.email} <span className="ar">→</span>
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <button type="button" className="btn g" onClick={copyEmail}>
+              {copied ? "Copied to clipboard ✓" : "Copy email"}
+            </button>
+          </Magnetic>
+          <Magnetic>
+            <a
+              className="btn g"
+              href={SOCIETY_INFO.reportPdf}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Annual Report PDF <span className="ar">↗</span>
+            </a>
+          </Magnetic>
         </div>
 
-        {/* Middle Section - Quick Links */}
-        <div className="space-y-3">
-          <h3 className="text-lg font-semibold text-cyan-400">Quick Links</h3>
-          <ul className="space-y-2 text-white/70">
-            <li><Link to="/" className="hover:text-cyan-400 transition">Home</Link></li>
-            <li><Link to="/about" className="hover:text-cyan-400 transition">About</Link></li>
-            <li><Link to="/events" className="hover:text-cyan-400 transition">Events</Link></li>
-            <li><Link to="/team" className="hover:text-cyan-400 transition">Our Team</Link></li>
-            <li><Link to="/contact" className="hover:text-cyan-400 transition">Contact</Link></li>
-          </ul>
-        </div>
-
-        {/* Right Section - Contact Info */}
-        <div className="space-y-3">
-          <h3 className="text-lg font-semibold text-cyan-400">Contact</h3>
-          <p className="text-white/70 text-sm">
-            Delhi Technological University <br />
-            New Delhi, India
-          </p>
-          <p className="text-white/70 text-sm">✉️ scee@dtu.ac.in</p>
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 py-4 text-center text-sm text-white/50">
-        © {new Date().getFullYear()} SCEE, DTU. All Rights Reserved.
-        <br />
-        <span className="text-white/70">
-           Made with ❤️ by{" "}
-          <a
-            href="https://www.linkedin.com/in/param-gupta-9206092b9/" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-cyan-400 font-semibold hover:underline"
-          >
-            Param Gupta
+        <div className="social rv d2">
+          <Link to="/about">About</Link>
+          <Link to="/events">2025–26 Chronicle</Link>
+          <Link to="/achievements">Student Honours</Link>
+          <Link to="/team">Faculty &amp; Council</Link>
+          <Link to="/contact">Contact Form</Link>
+          <a href="https://dtu.ac.in" target="_blank" rel="noreferrer">
+            DTU Portal ↗
           </a>
-        </span>
+        </div>
+
+        <div className="ft mono">
+          <span>
+            © {new Date().getFullYear()} SCEE-DTU · Est. {SOCIETY_INFO.established}
+          </span>
+          <span className="clock">{clock}</span>
+          <a href="#top" style={{ textDecoration: "none" }}>
+            Back to top ↑
+          </a>
+        </div>
       </div>
     </footer>
   );
