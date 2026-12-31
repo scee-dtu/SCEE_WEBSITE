@@ -109,15 +109,16 @@ const Newsletters = () => {
           <div className="sh" style={{ marginTop: 88, marginBottom: 32 }}>
             <div>
               <div className="lab mono">
-                02 <b>/</b> Past to Present · 2026 Editions
+                02 <b>/</b> Past to Present · Vol. 1 to Vol. 10
               </div>
               <h2>
                 <SplitText text="Every edition," accent="in order." />
               </h2>
             </div>
             <p className="rv">
-              Browse the full progression from February 2026 through December 2026. Open
-              any edition to read in-browser or save the PDF offline.
+              Browse the complete Manthan collection from Vol. 1 (July 2025) through
+              Vol. 10 (December 2026). Open any edition to read in-browser or save the PDF
+              offline.
             </p>
           </div>
 
@@ -159,14 +160,16 @@ const Newsletters = () => {
                     <a className="btn g" href={nl.pdf} download>
                       Download <span className="ar">↓</span>
                     </a>
-                    <a
-                      className="nl-ext mono"
-                      href={nl.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      LinkedIn ↗
-                    </a>
+                    {nl.sourceUrl && (
+                      <a
+                        className="nl-ext mono"
+                        href={nl.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        LinkedIn ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
