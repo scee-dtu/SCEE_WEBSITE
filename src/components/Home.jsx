@@ -6,6 +6,7 @@ import {
   EVENTS,
   IMPACT_STATS,
   INSTITUTION_MARKS,
+  NEWSLETTERS,
   PARTNER_MARKS,
   SENIOR_COUNCIL,
   SOCIETY_INFO,
@@ -442,13 +443,13 @@ const Home = () => {
                 02 <b>/</b> Explore
               </div>
               <h2>
-                <SplitText text="Three pillars of the" accent="archive." />
+                <SplitText text="Four pillars of the" accent="archive." />
               </h2>
             </div>
             <p className="rv">
-              The complete chronological record of 2025–26 events, every documented
-              student honour and internship, and the faculty and senior council leading the
-              society.
+              The complete chronological record of events, every documented student
+              honour and internship, the faculty and senior council leading the society,
+              and our Manthan newsletters.
             </p>
           </div>
 
@@ -510,6 +511,33 @@ const Home = () => {
             </TiltWrap>
 
             <TiltWrap strength={4} className="door d3 rv d2">
+              <Link
+                to="/newsletters"
+                data-cur="view"
+                data-cur-text="OPEN"
+                style={{ display: "contents" }}
+              >
+                <div className="bgi">
+                  <img src="/media/newsletters/manthan-dec-2026-roads.jpg" alt="" />
+                  <img src="/media/newsletters/manthan-oct-2026-economics.jpg" alt="" />
+                  <img src="/media/newsletters/manthan-jun-2026-resilient.jpg" alt="" />
+                </div>
+                <div className="top">
+                  <span className="num">{NEWSLETTERS.length}</span>
+                  <span className="go">→</span>
+                </div>
+                <div>
+                  <span className="mono gold">Publications</span>
+                  <h3>Newsletters</h3>
+                  <p>
+                    Manthan Vol. 1 to Vol. 10 — read online or download every edition from
+                    July 2025 to December 2026.
+                  </p>
+                </div>
+              </Link>
+            </TiltWrap>
+
+            <TiltWrap strength={4} className="door d4 rv d3">
               <Link
                 to="/team"
                 data-cur="view"
