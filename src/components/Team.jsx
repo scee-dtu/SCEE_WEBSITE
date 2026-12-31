@@ -31,7 +31,7 @@ const Team = () => {
             <div className="meta">
               <p className="rv d2">
                 The faculty advisors and senior council office-bearers guiding SCEE-DTU
-                through the 2025–26 academic session.
+                through the 2026–27 academic session.
               </p>
               <div className="cnt rv d3">
                 <div>
@@ -75,7 +75,7 @@ const Team = () => {
           <div className="sh" style={{ marginBottom: 24 }}>
             <div>
               <div className="lab mono">
-                02 <b>/</b> Senior Council · 2025–26
+                02 <b>/</b> Senior Council · 2026–27
               </div>
               <h2>
                 <SplitText text="Stewards of the" accent="society." />
