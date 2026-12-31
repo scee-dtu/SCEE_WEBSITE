@@ -109,21 +109,21 @@ const Newsletters = () => {
           <div className="sh" style={{ marginTop: 88, marginBottom: 32 }}>
             <div>
               <div className="lab mono">
-                02 <b>/</b> Past to Present · Vol. 1 to Vol. 10
+                02 <b>/</b> Newest to Oldest · Vol. 10 to Vol. 1
               </div>
               <h2>
-                <SplitText text="Every edition," accent="in order." />
+                <SplitText text="Every edition," accent="latest first." />
               </h2>
             </div>
             <p className="rv">
-              Browse the complete Manthan collection from Vol. 1 (July 2025) through
-              Vol. 10 (December 2026). Open any edition to read in-browser or save the PDF
-              offline.
+              Browse the complete Manthan collection from the newest release (Vol. 10,
+              December 2026) back to the inaugural edition (Vol. 1, July 2025). Open any
+              edition to read in-browser or save the PDF offline.
             </p>
           </div>
 
           <div className="nl-grid">
-            {NEWSLETTERS.map((nl) => (
+            {[...NEWSLETTERS].reverse().map((nl) => (
               <article
                 className="nl-card rv"
                 key={nl.id}
