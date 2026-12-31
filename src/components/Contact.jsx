@@ -1,43 +1,46 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import emailjs from "emailjs-com";
 import { SOCIETY_INFO } from "../data/sceeData";
 import { ConstellationCanvas, Magnetic, SplitText } from "./ui/MotionPrimitives";
 
 const Contact = () => {
   const formRef = useRef(null);
   const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  const [mailtoUrl, setMailtoUrl] = useState("");
+  const [gmailUrl, setGmailUrl] = useState("");
   const [copied, setCopied] = useState(false);
 
   const sendEmail = (event) => {
     event.preventDefault();
-    setError("");
-    setSent(false);
-    setSending(true);
+    const formData = new FormData(formRef.current);
+    const name = String(formData.get("user_name") || "").trim();
+    const email = String(formData.get("user_email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
 
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_SERVICE,
-        "template_641s0u9",
-        formRef.current,
-        "z0I1zK3rc4GhZlhdc"
-      )
-      .then(
-        () => {
-          setSent(true);
-          setSending(false);
-          formRef.current?.reset();
-        },
-        (sendError) => {
-          setSending(false);
-          setError(
-            sendError?.text ||
-              "Unable to submit via the form at the moment. Please email scee@dtu.ac.in directly."
-          );
-        }
-      );
+    const subject = name
+      ? `SCEE-DTU Correspondence from ${name}`
+      : "SCEE-DTU Correspondence";
+    const body = [
+      name ? `Name: ${name}` : "",
+      email ? `Email: ${email}` : "",
+      "",
+      message,
+    ]
+      .filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""))
+      .join("\n");
+
+    const mailto = `mailto:${SOCIETY_INFO.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      SOCIETY_INFO.email
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setMailtoUrl(mailto);
+    setGmailUrl(gmail);
+    setSent(true);
+    window.open(gmail, "_blank", "noopener,noreferrer");
+    formRef.current?.reset();
   };
 
   const copyEmail = async () => {
@@ -169,18 +172,35 @@ const Contact = () => {
                 />
               </label>
               <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-                <button type="submit" className="btn l" disabled={sending}>
-                  {sending ? "Sending..." : "Submit correspondence"}{" "}
-                  <span className="ar">→</span>
+                <button type="submit" className="btn l">
+                  Open email draft <span className="ar">→</span>
                 </button>
               </div>
               {sent && (
                 <p style={{ color: "var(--sage)", margin: 0, fontSize: 14 }}>
-                  Thank you. Your message has been dispatched to SCEE-DTU.
+                  Draft prepared for {SOCIETY_INFO.email}.{" "}
+                  {gmailUrl && (
+                    <a
+                      href={gmailUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "var(--gold-soft)", textDecoration: "underline" }}
+                    >
+                      Open in Gmail
+                    </a>
+                  )}
+                  {mailtoUrl && (
+                    <>
+                      {" · "}
+                      <a
+                        href={mailtoUrl}
+                        style={{ color: "var(--gold-soft)", textDecoration: "underline" }}
+                      >
+                        Open in mail app
+                      </a>
+                    </>
+                  )}
                 </p>
-              )}
-              {error && (
-                <p style={{ color: "#e6a08b", margin: 0, fontSize: 14 }}>{error}</p>
               )}
             </form>
           </div>
