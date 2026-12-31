@@ -84,11 +84,12 @@ export function DrawerProvider({ children }) {
     id: null,
     list: [],
   });
+  const [morph, setMorph] = useState(null); // { src, from, to, active }
   const bodyRef = useRef(null);
   const closeRef = useRef(null);
   const lastFocusRef = useRef(null);
 
-  const openItem = useCallback((type, id, customList) => {
+  const openItem = useCallback((type, id, customList, origin = null) => {
     if (!lastFocusRef.current) lastFocusRef.current = document.activeElement;
     const defaultList =
       type === "event"
@@ -96,14 +97,55 @@ export function DrawerProvider({ children }) {
         : ACHIEVEMENTS.map((a) => ({ type: "achievement", id: a.id }));
     const list = customList && customList.length ? customList : defaultList;
     setState({ open: true, type, id, list });
+
+    if (origin && origin.rect && origin.src) {
+      const r = origin.rect;
+      // Estimate target photo viewer slot inside the right-hand drawer
+      const vw = window.innerWidth;
+      const drawerW = Math.min(vw * 0.94, 880);
+      const pad = vw < 640 ? 20 : 36;
+      const targetLeft = vw - drawerW + pad;
+      const targetWidth = drawerW - pad * 2;
+      const targetHeight = Math.min(420, Math.max(240, targetWidth * 0.54));
+      const targetTop = 180;
+      setMorph({
+        src: origin.src,
+        from: { top: r.top, left: r.left, width: r.width, height: r.height, borderRadius: 12 },
+        to: { top: targetTop, left: targetLeft, width: targetWidth, height: targetHeight, borderRadius: 18 },
+        active: false,
+        fading: false,
+      });
+    } else {
+      setMorph(null);
+    }
   }, []);
 
+  useEffect(() => {
+    if (!morph) return;
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setMorph((prev) => (prev ? { ...prev, active: true } : null));
+      });
+    });
+    const tFade = setTimeout(() => {
+      setMorph((prev) => (prev ? { ...prev, fading: true } : null));
+    }, 460);
+    const tClear = setTimeout(() => {
+      setMorph(null);
+    }, 760);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(tFade);
+      clearTimeout(tClear);
+    };
+  }, [morph?.src, morph?.from?.top, morph?.from?.left]);
+
   const openEvent = useCallback(
-    (id, list) => openItem("event", id, list),
+    (id, list, origin) => openItem("event", id, list, origin),
     [openItem]
   );
   const openAchievement = useCallback(
-    (id, list) => openItem("achievement", id, list),
+    (id, list, origin) => openItem("achievement", id, list, origin),
     [openItem]
   );
 
@@ -174,6 +216,21 @@ export function DrawerProvider({ children }) {
   return (
     <DrawerContext.Provider value={{ openEvent, openAchievement, close }}>
       {children}
+      {morph && (
+        <div
+          className={`morph-fly${morph.active ? " active" : ""}${morph.fading ? " fading" : ""}`}
+          aria-hidden="true"
+          style={{
+            top: `${(morph.active ? morph.to : morph.from).top}px`,
+            left: `${(morph.active ? morph.to : morph.from).left}px`,
+            width: `${(morph.active ? morph.to : morph.from).width}px`,
+            height: `${(morph.active ? morph.to : morph.from).height}px`,
+            borderRadius: `${(morph.active ? morph.to : morph.from).borderRadius}px`,
+          }}
+        >
+          <img src={morph.src} alt="" />
+        </div>
+      )}
       <div
         className={`ov${state.open ? " on" : ""}`}
         onClick={close}

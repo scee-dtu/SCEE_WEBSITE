@@ -560,10 +560,16 @@ const Home = () => {
               style={{ "--k": "#c9a96e" }}
               data-cur="view"
               data-cur-text="READ"
-              onClick={() => openEvent(aarambh.id, eventList)}
+              onClick={(e) => {
+                const thumb = e.currentTarget.querySelector(".org-photo");
+                const rect = thumb ? thumb.getBoundingClientRect() : null;
+                openEvent(aarambh.id, eventList, rect ? { rect, src: aarambh.cover } : null);
+              }}
             >
               <div className="top">
-                <div className="org-mark lg">{aarambh.code}</div>
+                <div className="org-mark org-photo lg">
+                  <img src={aarambh.cover} alt={aarambh.title} loading="lazy" />
+                </div>
                 <div className="meta">
                   <em>{aarambh.badge} · Invictus ’26</em>
                   {aarambh.date}
@@ -602,10 +608,16 @@ const Home = () => {
                   style={{ "--k": ev.accent }}
                   data-cur="view"
                   data-cur-text="READ"
-                  onClick={() => openEvent(ev.id, eventList)}
+                  onClick={(e) => {
+                    const thumb = e.currentTarget.querySelector(".org-photo");
+                    const rect = thumb ? thumb.getBoundingClientRect() : null;
+                    openEvent(ev.id, eventList, rect ? { rect, src: ev.cover } : null);
+                  }}
                 >
                   <div className="top">
-                    <div className="org-mark">{ev.code}</div>
+                    <div className="org-mark org-photo">
+                      <img src={ev.cover} alt={ev.title} loading="lazy" />
+                    </div>
                     <div className="meta">
                       <em>{ev.badge}</em>
                       {ev.date}
