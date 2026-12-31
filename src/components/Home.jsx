@@ -305,7 +305,9 @@ const Home = () => {
           <div className="tr">
             {PARTNER_MARKS.map((p) => (
               <span className="it" key={p.code}>
-                <span className="org-mark">{p.code}</span>
+                <span className={`org-mark${p.logo ? " org-logo" : ""}`}>
+                  {p.logo ? <img src={p.logo} alt={p.name} loading="lazy" /> : p.code}
+                </span>
                 {p.name}
               </span>
             ))}
@@ -313,7 +315,9 @@ const Home = () => {
           <div className="tr" aria-hidden="true">
             {PARTNER_MARKS.map((p) => (
               <span className="it" key={`dup-${p.code}`}>
-                <span className="org-mark">{p.code}</span>
+                <span className={`org-mark${p.logo ? " org-logo" : ""}`}>
+                  {p.logo ? <img src={p.logo} alt="" loading="lazy" /> : p.code}
+                </span>
                 {p.name}
               </span>
             ))}
@@ -327,7 +331,9 @@ const Home = () => {
           <div className="tr">
             {INSTITUTION_MARKS.map((m) => (
               <span className="it" key={m.code}>
-                <span className="org-mark">{m.code}</span>
+                <span className={`org-mark${m.logo ? " org-logo" : ""}`}>
+                  {m.logo ? <img src={m.logo} alt={m.name} loading="lazy" /> : m.code}
+                </span>
                 {m.name}
               </span>
             ))}
@@ -335,7 +341,9 @@ const Home = () => {
           <div className="tr" aria-hidden="true">
             {INSTITUTION_MARKS.map((m) => (
               <span className="it" key={`dup-${m.code}`}>
-                <span className="org-mark">{m.code}</span>
+                <span className={`org-mark${m.logo ? " org-logo" : ""}`}>
+                  {m.logo ? <img src={m.logo} alt="" loading="lazy" /> : m.code}
+                </span>
                 {m.name}
               </span>
             ))}
