@@ -28,27 +28,27 @@ export const IMPACT_STATS = [
 ];
 
 export const PARTNER_MARKS = [
-  { code: "IGS", name: "Indian Geotechnical Society, Delhi" },
-  { code: "BIO", name: "BioSoc DTU" },
+  { code: "IGS", name: "Indian Geotechnical Society, Delhi", logo: "/media/logos/igs.png" },
+  { code: "BIO", name: "BioSoc DTU", logo: "/media/logos/bio.png" },
   { code: "ROT", name: "Rotaract DTU", logo: "/media/logos/rot.png" },
-  { code: "OEA", name: "Centre for Extension & Field Outreach" },
-  { code: "INV", name: "Invictus ’26 · DTU" },
-  { code: "DTU", name: "Delhi Technological University", logo: "/media/logos/dtu.ico" },
+  { code: "OEA", name: "Centre for Extension & Field Outreach", logo: "/media/logos/dtu.png" },
+  { code: "INV", name: "Invictus ’26 · DTU", logo: "/media/logos/inv.png" },
+  { code: "DTU", name: "Delhi Technological University", logo: "/media/logos/dtu.png" },
   { code: "DDA", name: "Delhi Development Authority", logo: "/media/logos/dda.png" },
-  { code: "NCC", name: "NCCBM · Ministry of Commerce" },
+  { code: "NCC", name: "NCCBM · Ministry of Commerce", logo: "/media/logos/ncc.jpg" },
 ];
 
 export const INSTITUTION_MARKS = [
   { code: "S&P", name: "S&P Global", logo: "/media/logos/sp.ico" },
-  { code: "DRDO", name: "DRDO" },
+  { code: "DRDO", name: "DRDO", logo: "/media/logos/drdo.png" },
   { code: "HPAIR", name: "Harvard HPAIR 2026", logo: "/media/logos/hpair.png" },
-  { code: "AAI", name: "Airports Authority of India" },
+  { code: "AAI", name: "Airports Authority of India", logo: "/media/logos/aai.png" },
   { code: "NHAI", name: "NHAI", logo: "/media/logos/nhai.png" },
-  { code: "CPWD", name: "CPWD" },
-  { code: "CPCB", name: "CPCB" },
+  { code: "CPWD", name: "CPWD", logo: "/media/logos/cpwd.jpg" },
+  { code: "CPCB", name: "CPCB", logo: "/media/logos/cpcb.png" },
   { code: "DMRC", name: "Delhi Metro Rail Corp.", logo: "/media/logos/dmrc.png" },
   { code: "ONGC", name: "ONGC", logo: "/media/logos/ongc.ico" },
-  { code: "GAIL", name: "GAIL (India) Limited" },
+  { code: "GAIL", name: "GAIL (India) Limited", logo: "/media/logos/gail.png" },
   { code: "TATA", name: "Tata Power", logo: "/media/logos/tata.png" },
   { code: "IMD", name: "India Meteorological Dept.", logo: "/media/logos/imd.png" },
   { code: "NIDM", name: "NIDM", logo: "/media/logos/nidm.png" },
