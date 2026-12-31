@@ -45,7 +45,7 @@ const Team = () => {
               </div>
             </div>
           </div>
-          <div className="pv rv d2" aria-hidden="true">
+          <div className="pv pv-wide rv d2" aria-hidden="true">
             <img src="/media/campus/scee-group.jpg" alt="" />
           </div>
         </div>
