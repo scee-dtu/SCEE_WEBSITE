@@ -174,7 +174,7 @@ const Home = () => {
               <span>
                 <b>◆</b> Est. 3 Feb 2009 · DTU
               </span>
-              <span>Department of Civil Engineering</span>
+              <span>Department of Civil and Environmental Engineering</span>
               <span>Annual Report 2025–26</span>
             </div>
 
@@ -275,7 +275,7 @@ const Home = () => {
             </div>
             <div className="chipf c3">
               <b>2009</b>
-              <small>Oldest dept. society at DTU</small>
+              <small>Oldest technical society</small>
             </div>
           </div>
         </div>
@@ -509,9 +509,9 @@ const Home = () => {
                 style={{ display: "contents" }}
               >
                 <div className="bgi">
-                  <img src="/media/council/ritvik.jpg" alt="" />
-                  <img src="/media/council/akansha.jpg" alt="" />
-                  <img src="/media/council/sahil.jpg" alt="" />
+                  <img src="/media/council/chitra-garg.jpg" alt="" />
+                  <img src="/media/council/praveen-kumar.jpg" alt="" />
+                  <img src="/media/council/zainab-khan.jpg" alt="" />
                 </div>
                 <div className="top">
                   <span className="num">{SENIOR_COUNCIL.length + 2}</span>
@@ -524,7 +524,7 @@ const Home = () => {
                   <h3>Council</h3>
                   <p>
                     Faculty advisors and the fifteen senior council office-bearers for
-                    2025–26.
+                    2026–27.
                   </p>
                 </div>
               </Link>

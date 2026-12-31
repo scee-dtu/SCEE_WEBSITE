@@ -95,7 +95,7 @@ export const RETROSPECT_LETTER = {
     {
       name: "Ritvik Mohan Sinha",
       role: "President, SCEE-DTU · 2025–26",
-      photo: "/media/council/ritvik.jpg",
+      photo: "/media/achievements/ritvik-sinha.jpg",
     },
   ],
 };
@@ -508,6 +508,60 @@ export const EVENTS = [
     reportPage: "Page 13",
     collaborators: ["SCEE-DTU Web & Content Team"],
   },
+  {
+    id: "parichay-26",
+    index: "09",
+    title: "Parichay ’26",
+    shortTitle: "Parichay ’26",
+    month: "SEP",
+    year: "2026",
+    date: "September 2026",
+    venue: "Delhi Technological University Auditorium",
+    category: "Orientation",
+    code: "PR26",
+    accent: "#8ea5d1",
+    badge: "Orientation",
+    summary:
+      "The annual freshers' orientation welcoming the newest cohort to SCEE-DTU, headlined by guest speakers Salim Sir (prominent educator at Physics Wallah) and Nishant Jindal.",
+    kpis: [
+      ["Sep 2026", "Freshers' orientation"],
+      ["2 Guests", "Salim Sir (PW) & Nishant Jindal"],
+      ["2026–27", "Opening session of the council"],
+    ],
+    overview: [
+      "Parichay ’26 served as SCEE-DTU's annual orientation event welcoming the incoming batch of freshers to Delhi Technological University and the Department of Civil and Environmental Engineering.",
+      "The session kicked off the 2026–27 calendar with high-energy talks, candid student Q&As, and an introduction to the society's initiatives, wings, and upcoming competitions.",
+    ],
+    highlights: [
+      "Salim Sir, prominent educator at Physics Wallah (PW), delivered an engaging keynote filled with practical study strategies, curiosity-driven learning, and unforgettable energy.",
+      "Nishant Jindal interacted directly with freshers, sharing candid mentorship on discipline, competitive mindset, and making the most of the four years at DTU.",
+    ],
+    subEvents: [
+      {
+        title: "Keynote Session — Salim Sir (Physics Wallah)",
+        meta: "Guest Address",
+        desc: "An energetic, student-favourite address motivating the incoming batch to approach engineering with clarity, passion, and consistency.",
+      },
+      {
+        title: "Interactive Session — Nishant Jindal",
+        meta: "Guest Mentorship",
+        desc: "Candid guidance and live Q&A on building strong habits, navigating college life, and aiming high from day one.",
+      },
+      {
+        title: "Society Introduction & Team Interaction",
+        meta: "SCEE-DTU 2026–27",
+        desc: "Freshers connected with the 2026–27 Senior Council and volunteers, learning how to get involved across technical, research, operations, and content wings.",
+      },
+    ],
+    photos: [
+      "/media/events/parichay26-salim-sir.jpg",
+      "/media/events/parichay26-nishant-jindal.jpg",
+      "/media/events/parichay26-team.jpg",
+    ],
+    cover: "/media/events/parichay26-salim-sir.jpg",
+    reportPage: "Session 2026–27",
+    collaborators: ["Salim Sir (PW)", "Nishant Jindal"],
+  },
 ];
 
 // Institutional collaborations (Page 14)
@@ -911,21 +965,21 @@ export const ACHIEVEMENTS = [
   },
 ];
 
-// Senior Council 2025–26 (Page 4 + src/components/utils/constants.jsx)
+// Senior Council 2026–27 (from @sceedtu Instagram reveal, 8 August 2026)
 export const SENIOR_COUNCIL = [
-  { name: "Ritvik Mohan Sinha", position: "President", wing: "Executive", photo: "/media/council/ritvik.jpg" },
-  { name: "Sahil Singh", position: "Vice President", wing: "Executive", photo: "/media/council/sahil.jpg" },
-  { name: "Akansha Sethi", position: "Vice President", wing: "Executive", photo: "/media/council/akansha.jpg" },
-  { name: "Siddhant Singh", position: "General Secretary", wing: "Executive", photo: "/media/council/siddhant.jpg" },
-  { name: "Trilokendra Singh", position: "General Secretary", wing: "Executive", photo: "/media/council/trilok.jpg" },
-  { name: "Abhishek Kumar Jangid", position: "Treasurer", wing: "Operations", photo: "/media/council/abhishek-jangid.jpg" },
-  { name: "Madhav Tiwari", position: "Joint Treasurer", wing: "Operations", photo: "/media/council/madhav.jpg" },
-  { name: "Naman Gupta", position: "Joint Secretary", wing: "Operations", photo: "/media/council/naman.jpg" },
-  { name: "Khush Chawla", position: "Joint Secretary", wing: "Operations", photo: "/media/council/khush.jpg" },
-  { name: "Salman", position: "Director of Corporate Affairs", wing: "Operations", photo: "/media/council/salman.jpg" },
-  { name: "Boby", position: "Director of Logistics & PR", wing: "Content & PR", photo: "/media/council/boby.jpg" },
-  { name: "Priyam Simalti", position: "Director of Content & Design", wing: "Content & PR", photo: "/media/council/priyam.jpg" },
-  { name: "Lakshay Bansal", position: "Director of Content & Design", wing: "Content & PR", photo: "/media/council/lakshay.jpg" },
-  { name: "Samarbir Singh", position: "Director of Research Activities", wing: "Research", photo: "/media/council/samarbir.jpg" },
-  { name: "Abhishek Kumar Mishra", position: "Director of Research Activities", wing: "Research", photo: "/media/council/abhishek-mishra.jpg" },
+  { name: "Chitra Garg", position: "President", wing: "Executive", photo: "/media/council/chitra-garg.jpg" },
+  { name: "Praveen Kumar", position: "Vice-President", wing: "Executive", photo: "/media/council/praveen-kumar.jpg" },
+  { name: "Zainab Khan", position: "Vice-President", wing: "Executive", photo: "/media/council/zainab-khan.jpg" },
+  { name: "Devanshu Lodiwal", position: "General Secretary", wing: "Executive", photo: "/media/council/devanshu-lodiwal.jpg" },
+  { name: "Tanvi Dadhwal", position: "General Secretary", wing: "Executive", photo: "/media/council/tanvi-dadhwal.jpg" },
+  { name: "Vivek Kumar", position: "Treasurer", wing: "Operations", photo: "/media/council/vivek-kumar.jpg" },
+  { name: "Amit Kumar", position: "Joint Secretary", wing: "Operations", photo: "/media/council/amit-kumar.jpg" },
+  { name: "Harshit Kumar", position: "Joint Secretary", wing: "Operations", photo: "/media/council/harshit-kumar.jpg" },
+  { name: "Shahbaz", position: "Joint Treasurer", wing: "Operations", photo: "/media/council/shahbaz.jpg" },
+  { name: "Vaibhav Kumar", position: "Joint Treasurer", wing: "Operations", photo: "/media/council/vaibhav-kumar.jpg" },
+  { name: "Aditya Ranjan", position: "Director of Corporate Affairs", wing: "Operations", photo: "/media/council/aditya-ranjan.jpg" },
+  { name: "Prateek Vaibhav", position: "Director of Public Relations", wing: "Content & PR", photo: "/media/council/prateek-vaibhav.jpg" },
+  { name: "Sameer Madan", position: "Director of Content & Design", wing: "Content & PR", photo: "/media/council/sameer-madan.jpg" },
+  { name: "Saumya Thukral", position: "Director of Research", wing: "Research", photo: "/media/council/saumya-thukral.jpg" },
+  { name: "Tasmia Haider", position: "Director of Research", wing: "Research", photo: "/media/council/tasmia-haider.jpg" },
 ];
