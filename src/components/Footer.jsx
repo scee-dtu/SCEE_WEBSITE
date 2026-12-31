@@ -78,6 +78,7 @@ const Footer = () => {
           <Link to="/about">About</Link>
           <Link to="/events">2025–26 Chronicle</Link>
           <Link to="/achievements">Student Honours</Link>
+          <Link to="/newsletters">Newsletters</Link>
           <Link to="/team">Faculty &amp; Council</Link>
           <Link to="/contact">Contact Form</Link>
           <a href="https://dtu.ac.in" target="_blank" rel="noreferrer">

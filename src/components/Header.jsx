@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ACHIEVEMENTS, EVENTS, SENIOR_COUNCIL, SOCIETY_INFO } from "../data/sceeData";
+import {
+  ACHIEVEMENTS,
+  EVENTS,
+  NEWSLETTERS,
+  SENIOR_COUNCIL,
+  SOCIETY_INFO,
+} from "../data/sceeData";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/events", label: "Events", count: EVENTS.length },
   { to: "/achievements", label: "Honours", count: ACHIEVEMENTS.length },
+  { to: "/newsletters", label: "Newsletters", count: NEWSLETTERS.length },
   { to: "/team", label: "Council", count: SENIOR_COUNCIL.length + 2 },
 ];
 
@@ -110,7 +117,7 @@ const Header = () => {
           </Link>
         ))}
         <Link to="/contact" onClick={() => setMenuOpen(false)}>
-          <small>06</small>
+          <small>07</small>
           Contact
         </Link>
         <div className="foot mono">

@@ -983,3 +983,97 @@ export const SENIOR_COUNCIL = [
   { name: "Saumya Thukral", position: "Director of Research", wing: "Research", photo: "/media/council/saumya-thukral.jpg" },
   { name: "Tasmia Haider", position: "Director of Research", wing: "Research", photo: "/media/council/tasmia-haider.jpg" },
 ];
+
+// ============================================================================
+// Newsletters — Manthan (Chronological: Past → Present)
+// ============================================================================
+export const NEWSLETTER_DRIVE_URL =
+  "https://drive.google.com/drive/folders/1kdh0iPLOtjlE85A-rMcMn594KBodKoFR";
+
+export const NEWSLETTERS = [
+  {
+    id: "feb-2026-aravallis",
+    issue: "01",
+    month: "FEB",
+    year: "2026",
+    date: "22 February 2026",
+    edition: "Manthan · February 2026",
+    title: "The Aravallis Under Stress",
+    pages: 13,
+    accent: "#7ea892",
+    cover: "/media/newsletters/manthan-feb-2026-aravallis.jpg",
+    pdf: "/newsletters/manthan-feb-2026-aravallis.pdf",
+    sourceUrl: "https://lnkd.in/p/gsT5-PNU",
+    summary:
+      "Ecological, engineering, and policy perspectives on the degrading Aravalli range — from forest fragmentation and groundwater depletion to the Alwar Model and restoration strategies.",
+    highlights: ["Aravalli Mandate", "Alwar Model", "Vilayti Keekar", "Neelam Ahluwalia"],
+  },
+  {
+    id: "apr-2026-tunnels",
+    issue: "02",
+    month: "APR",
+    year: "2026",
+    date: "21 April 2026",
+    edition: "Manthan · April 2026",
+    title: "Boring the Future: Tunnel Engineering",
+    pages: 13,
+    accent: "#8ea5d1",
+    cover: "/media/newsletters/manthan-apr-2026-tunnels.jpg",
+    pdf: "/newsletters/manthan-apr-2026-tunnels.pdf",
+    sourceUrl: "https://lnkd.in/p/gV_BYGbk",
+    summary:
+      "A deep dive into modern tunneling methods (DBM, NATM, TBM), underground safety and real-time monitoring, smart tunnels in India, and case studies on the Gotthard Base and Seikan Tunnels.",
+    highlights: ["NATM & TBM", "Gotthard Base", "Seikan Tunnel", "E. Sreedharan"],
+  },
+  {
+    id: "jun-2026-resilient",
+    issue: "03",
+    month: "JUN",
+    year: "2026",
+    date: "30 June 2026",
+    edition: "Manthan 8.0 · June 2026",
+    title: "Building Resilient: Sustainable Construction in the Era of Climate Extremes",
+    pages: 20,
+    accent: "#c9a96e",
+    cover: "/media/newsletters/manthan-jun-2026-resilient.jpg",
+    pdf: "/newsletters/manthan-jun-2026-resilient.pdf",
+    sourceUrl: "https://lnkd.in/p/gKbVQgYW",
+    summary:
+      "Climate-resilient infrastructure covering geopolymer concrete, low-carbon cements, nature-based hybrid coastlines, Botanical Sandcrete, and Intern Diaries from NHAI, DMRC, AAI, GAIL, CPWD, and IMD.",
+    highlights: ["Geopolymer Concrete", "Botanical Sandcrete", "Chitra Vishwanath", "Intern Diaries"],
+  },
+  {
+    id: "oct-2026-economics",
+    issue: "04",
+    month: "OCT",
+    year: "2026",
+    date: "11 October 2026",
+    edition: "Manthan · October 2026",
+    title: "Economics of Sustainability: Can India Afford to Go Green?",
+    pages: 15,
+    accent: "#7ea892",
+    cover: "/media/newsletters/manthan-oct-2026-economics.jpg",
+    pdf: "/newsletters/manthan-oct-2026-economics.pdf",
+    sourceUrl: "https://lnkd.in/p/gp75bZKf",
+    summary:
+      "Exploring the economics of India's green transition through EKC theory, green finance, solar desalination at Kanyakumari, Bhadla Solar Park, and global renewable policy comparisons.",
+    highlights: ["Green Finance", "Bhadla Solar Park", "Sunita Narain", "HPAIR & ONGC Diaries"],
+  },
+  {
+    id: "dec-2026-roads",
+    issue: "05",
+    month: "DEC",
+    year: "2026",
+    date: "30 December 2026",
+    edition: "Manthan · December 2026",
+    title: "The Anatomy of Failure: Why Indian Roads Crumble Before Their Time?",
+    pages: 14,
+    accent: "#c08a6d",
+    cover: "/media/newsletters/manthan-dec-2026-roads.jpg",
+    pdf: "/newsletters/manthan-dec-2026-roads.pdf",
+    sourceUrl: "https://lnkd.in/p/gG9j4N_w",
+    summary:
+      "Investigating the gap between road design and delivery — early pavement failures, policy recommendations, Tender S.U.R.E. Bengaluru, Delhi–Dehradun Expressway, and waste plastic road technology.",
+    highlights: ["Tender S.U.R.E.", "Delhi–Dehradun Exp.", "Dr. R. Vasudevan", "MARG 2026"],
+  },
+];

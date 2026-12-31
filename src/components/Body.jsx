@@ -5,6 +5,7 @@ import About from "./About";
 import Events from "./Events";
 import Achievements from "./Achievements";
 import Team from "./Team";
+import Newsletters from "./Newsletters";
 import Contact from "./Contact";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -65,6 +66,7 @@ const appRouter = createBrowserRouter([
       { path: "events", element: <Events /> },
       { path: "achievements", element: <Achievements /> },
       { path: "team", element: <Team /> },
+      { path: "newsletters", element: <Newsletters /> },
       { path: "contact", element: <Contact /> },
     ],
   },
