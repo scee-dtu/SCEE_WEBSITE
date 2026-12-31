@@ -10,6 +10,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { DrawerProvider } from "../context/DrawerContext";
 import { CustomCursor, Preloader, useRevealObserver } from "./ui/MotionPrimitives";
+import MascotGuide from "./ui/MascotGuide";
 
 const Layout = () => {
   const { pathname } = useLocation();
@@ -48,6 +49,7 @@ const Layout = () => {
           <Outlet />
         </main>
         <Footer />
+        <MascotGuide />
       </div>
     </DrawerProvider>
   );
