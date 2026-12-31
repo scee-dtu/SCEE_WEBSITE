@@ -743,7 +743,9 @@ const Home = () => {
                   style={{ "--k": c.accent }}
                   onClick={() => openEvent(c.eventId, eventList)}
                 >
-                  <div className="org-mark">{c.code}</div>
+                  <div className={`org-mark${c.logo ? " org-logo" : ""}`}>
+                    {c.logo ? <img src={c.logo} alt={c.partner} loading="lazy" /> : c.code}
+                  </div>
                   <div>
                     <span className="chip mono">{c.category}</span>
                     <h3>{c.partner}</h3>
