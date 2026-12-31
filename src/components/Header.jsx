@@ -1,90 +1,123 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { secelogo } from "../assets/image";
+import { ACHIEVEMENTS, EVENTS, SENIOR_COUNCIL, SOCIETY_INFO } from "../data/sceeData";
+
+const NAV_ITEMS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/events", label: "Events", count: EVENTS.length },
+  { to: "/achievements", label: "Honours", count: ACHIEVEMENTS.length },
+  { to: "/team", label: "Council", count: SENIOR_COUNCIL.length + 2 },
+];
 
 const Header = () => {
-  const [open, setOpen] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = ["Home", "About", "Events", "Team", "Contact"];
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? y / max : 0);
+      setSolid(y > 10);
+      const isMenu = document.documentElement.classList.contains("menu-open");
+      if (Math.abs(y - lastY) > 3) {
+        const shouldHide = y > lastY && y > 380 && !isMenu;
+        setHidden(shouldHide);
+        document.documentElement.classList.toggle("nav-hidden", shouldHide);
+      }
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", menuOpen);
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-30 flex justify-between items-center px-6 py-4 bg-black/70 backdrop-blur-md shadow-lg">
-      {/* Left: Logo + Title */}
-      <div className="flex items-center space-x-3">
-        <img
-          src={secelogo}
-          alt="SCEE Logo"
-          className="h-10 w-10 rounded-full shadow-lg shadow-cyan-500/40"
-        />
-        <h1 className="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-          SCEE
-        </h1>
-      </div>
+    <>
+      <div
+        className="prog"
+        style={{ transform: `scaleX(${progress.toFixed(4)})` }}
+        aria-hidden="true"
+      />
+      <header className={`nav${solid ? " solid" : ""}${hidden ? " hide" : ""}`}>
+        <Link className="brand" to="/" aria-label="SCEE-DTU Home">
+          <span className="m">
+            <img src={SOCIETY_INFO.logo} alt="SCEE-DTU Emblem" />
+          </span>
+          <span className="n">
+            SCEE-DTU
+            <small>Est. 2009 · New Delhi</small>
+          </span>
+        </Link>
 
-      {/* Desktop Links */}
-      <ul className="hidden md:flex space-x-8 text-white text-sm uppercase font-semibold">
-        {navItems.map((item) => {
-          const path = item === "Home" ? "/" : `/${item.toLowerCase()}`;
-          const isActive = location.pathname === path;
-
-          return (
-            <li key={item}>
+        <nav className="links" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => {
+            const active = pathname === item.to;
+            return (
               <Link
-                to={path}
-                className={`relative group ${
-                  isActive ? "text-cyan-400" : "text-white"
-                }`}
+                key={item.to}
+                to={item.to}
+                className={active ? "on" : ""}
+                aria-current={active ? "page" : undefined}
               >
-                <span className="transition duration-300 group-hover:text-cyan-400">
-                  {item}
-                </span>
-                <span
-                  className={`absolute left-0 -bottom-1 h-[2px] bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 ${
-                    isActive ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                ></span>
+                {item.label}
+                {item.count ? <sup>{item.count}</sup> : null}
               </Link>
-            </li>
-          );
-        })}
-      </ul>
+            );
+          })}
+        </nav>
 
-      {/* Mobile Menu Button */}
-      <button
-        className="md:hidden text-white"
-        onClick={() => setOpen(!open)}
-      >
-        {open ? <X size={28} /> : <Menu size={28} />}
-      </button>
+        <Link className="cta-s" to="/contact">
+          <i />
+          Connect
+        </Link>
 
-      {/* Mobile Menu Drawer */}
-      {open && (
-        <div className="absolute top-16 right-4 bg-black/95 backdrop-blur-xl p-6 rounded-2xl shadow-xl shadow-cyan-500/20 md:hidden animate-fade-in">
-          <ul className="flex flex-col space-y-4 text-white text-lg font-medium">
-            {navItems.map((item) => {
-              const path = item === "Home" ? "/" : `/${item.toLowerCase()}`;
-              const isActive = location.pathname === path;
+        <button
+          type="button"
+          className="burger"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <span />
+          <span />
+        </button>
+      </header>
 
-              return (
-                <li key={item}>
-                  <Link
-                    to={path}
-                    className={`block transition ${
-                      isActive ? "text-cyan-400" : "hover:text-cyan-400"
-                    }`}
-                    onClick={() => setOpen(false)}
-                  >
-                    {item}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+      <div className="mmenu" aria-hidden={!menuOpen}>
+        {NAV_ITEMS.map((item, idx) => (
+          <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>
+            <small>0{idx + 1}</small>
+            {item.label}
+          </Link>
+        ))}
+        <Link to="/contact" onClick={() => setMenuOpen(false)}>
+          <small>06</small>
+          Contact
+        </Link>
+        <div className="foot mono">
+          {SOCIETY_INFO.email} · {SOCIETY_INFO.university}
         </div>
-      )}
-    </nav>
+      </div>
+    </>
   );
 };
 

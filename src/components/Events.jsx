@@ -1,147 +1,214 @@
-import React from "react";
-import { aarambh, samvaad, envirosity, parichay } from "./utils/constants";
-import { group } from "../assets/image";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { EVENTS } from "../data/sceeData";
+import { useDrawer } from "../context/DrawerContext";
+import { ConstellationCanvas, Counter, SplitText } from "./ui/MotionPrimitives";
+
+const CATEGORIES = ["All", "Orientation", "Outreach", "Sustainability", "Technical", "Digital"];
 
 const Events = () => {
+  const { openEvent } = useDrawer();
+  const [filter, setFilter] = useState("All");
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [progress, setProgress] = useState(0);
+
+  const listRef = useRef(null);
+  const itemRefs = useRef([]);
+
+  const visibleEvents =
+    filter === "All" ? EVENTS : EVENTS.filter((e) => e.category === filter);
+
+  const drawerList = visibleEvents.map((e) => ({ type: "event", id: e.id }));
+
+  useEffect(() => {
+    setActiveIdx(0);
+    const onScroll = () => {
+      if (!listRef.current) return;
+      const r = listRef.current.getBoundingClientRect();
+      const mid = window.innerHeight * 0.48;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
+      setProgress(p);
+
+      let current = 0;
+      itemRefs.current.forEach((el, i) => {
+        if (!el) return;
+        if (el.getBoundingClientRect().top < mid + 40) current = i;
+      });
+      setActiveIdx(current);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [filter, visibleEvents.length]);
+
+  const activeEvent = visibleEvents[activeIdx] || visibleEvents[0];
+
   return (
-    <div className="relative min-h-screen bg-black text-white overflow-hidden">
-      {/* Background Image with Parallax feel */}
-      <img
-        src={group}
-        alt="Background"
-        className="fixed inset-0 w-full h-full object-cover -z-10 opacity-40 scale-105 animate-pulse"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black/95 -z-10"></div>
-
-      {/* Heading */}
-      <div className="relative flex flex-col items-center justify-center text-center py-24 lg:py-40">
-        <h2 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-widest drop-shadow-[0_5px_15px_rgba(0,0,0,0.9)] bg-gradient-to-r from-green-300 via-white to-green-400 bg-clip-text text-transparent animate-pulse">
-          EVENTS
-        </h2>
-        <p className="mt-6 max-w-2xl text-gray-300 text-lg md:text-xl animate-fadeIn">
-          A glimpse into our flagship fests, conclaves, and celebrations ✨
-        </p>
-      </div>
-
-      <div className="relative max-w-6xl mx-auto px-6 space-y-20 pb-20">
-        {/* Aarambh */}
-        <div className="relative rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl p-8 md:p-12 hover:scale-[1.02] transition-transform duration-300">
-          <div className="absolute -inset-[2px] rounded-3xl bg-gradient-to-r from-green-400 to-green-600 opacity-30 blur-lg"></div>
-          <h2 className="relative text-3xl md:text-4xl font-bold mb-6 pl-4 border-l-4 border-green-400">
-            Aarambh (Invictus)
-          </h2>
-          <p className="relative text-base md:text-lg leading-relaxed text-gray-200 mb-8">
-            Invictus is the annual Technical Fest DTU organized in February each
-            year. Our Society showcases various projects and research papers,
-            and we also organize various Technical and Non-Technical events that
-            include fun games and nail-biting competitions, under the banner of
-            “Aarambh.”
-          </p>
-          <div className="relative flex overflow-x-auto gap-6 pb-4 hide-scrollbar snap-x snap-mandatory">
-            {aarambh.map((img, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 snap-center transform hover:scale-105 hover:-rotate-1 transition duration-300"
-              >
-                <img
-                  src={img}
-                  alt={`Aarambh ${i + 1}`}
-                  className="rounded-2xl shadow-xl w-72 h-48 object-cover"
-                />
+    <>
+      <header className="ph" style={{ "--g1": "rgba(201, 169, 110, 0.28)" }}>
+        <ConstellationCanvas count={120} color="201,169,110" />
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap ph-grid">
+          <div>
+            <div className="crumb mono rv">
+              <Link to="/">Home</Link>
+              <span>/</span>
+              <span>Events Chronicle</span>
+            </div>
+            <h1>
+              <SplitText text="Year in" accent="chronicle." />
+            </h1>
+            <div className="meta">
+              <p className="rv d2">
+                Every documented initiative, competition, outreach programme, webinar, and
+                digital milestone of SCEE-DTU during the 2025–26 academic session—complete
+                with original media.
+              </p>
+              <div className="cnt rv d3">
+                <div>
+                  <Counter value={EVENTS.length} />
+                  <span className="mono">Initiatives</span>
+                </div>
+                <div>
+                  <Counter value={1800} suffix="+" />
+                  <span className="mono">Combined reach</span>
+                </div>
+                <div>
+                  <b className="gold">5</b>
+                  <span className="mono">Aarambh contests</span>
+                </div>
               </div>
-            ))}
+            </div>
+          </div>
+          <div className="pv rv d2" aria-hidden="true">
+            <img src="/media/events/aarambh-treasure.jpg" alt="" />
           </div>
         </div>
+      </header>
 
-        
-        {/* Parichay */}
-        <div className="relative rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl p-8 md:p-12 hover:scale-[1.02] transition-transform duration-300">
-          <div className="absolute -inset-[2px] rounded-3xl bg-gradient-to-r from-pink-400 to-pink-600 opacity-30 blur-lg"></div>
-          <h2 className="relative text-3xl md:text-4xl font-bold mb-6 pl-4 border-l-4 border-pink-400">
-            Parichay '24
-          </h2>
-          <p className="relative text-base md:text-lg leading-relaxed text-gray-200 mb-8">
-            Parichay '24, the orientation program organized by the Society for Civil and Environmental Engineers (SCEE-DTU), is a signature annual event at Delhi Technological University dedicated to welcoming new students to the department’s vibrant academic community. Held in October each year, Parichay offers an immersive experience through inspiring talks, interactive sessions, and opportunities for incoming students to connect with seniors and faculty.
-            <br /><br />
-            This year’s edition was especially memorable, featuring celebrated speakers such as Awadh Ojha, whose guidance and motivational insights transformed the atmosphere into one of excitement and aspiration. Designed to help students acclimate to campus life, the program blends practical orientation about courses, campus culture, and society activities with sessions aimed at personal development.
-          </p>
-          <div className="relative flex overflow-x-auto gap-6 pb-4 hide-scrollbar snap-x snap-mandatory">
-            {parichay.map((img, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 snap-center transform hover:scale-105 hover:-rotate-1 transition duration-300"
-              >
-                <img
-                  src={img}
-                  alt={`Parichay ${i + 1}`}
-                  className="rounded-2xl shadow-xl w-72 h-48 object-cover"
-                />
+      <section className="band" style={{ paddingTop: 48 }}>
+        <div className="wrap">
+          <div className="filt stk" role="group" aria-label="Filter events by category">
+            {CATEGORIES.map((cat) => {
+              const count =
+                cat === "All"
+                  ? EVENTS.length
+                  : EVENTS.filter((e) => e.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={filter === cat}
+                  onClick={() => setFilter(cat)}
+                >
+                  {cat}
+                  <sup>{count}</sup>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="tl" style={{ marginTop: 32 }}>
+            <aside className="yr" aria-label="Chronicle progress">
+              <div>
+                <div className="lab mono">Timeline</div>
+                <div className="big">
+                  {activeEvent?.year || "2026"}
+                  <small>{activeEvent?.month || "JUN"}</small>
+                </div>
               </div>
-            ))}
+
+              <div className="pr">
+                <div className="ch mono">
+                  Chapter <b>{String(activeIdx + 1).padStart(2, "0")}</b> of{" "}
+                  {String(visibleEvents.length).padStart(2, "0")}
+                </div>
+                <div className="bar">
+                  <i style={{ transform: `scaleX(${progress.toFixed(4)})` }} />
+                </div>
+                <div className="jump">
+                  {visibleEvents.map((ev, i) => (
+                    <button
+                      key={ev.id}
+                      type="button"
+                      className={i === activeIdx ? "on" : ""}
+                      onClick={() => {
+                        itemRefs.current[i]?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
+                      }}
+                    >
+                      {ev.index}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </aside>
+
+            <ol className="ent" ref={listRef}>
+              <span
+                className="fill"
+                style={{ transform: `scaleY(${progress.toFixed(4)})` }}
+                aria-hidden="true"
+              />
+              {visibleEvents.map((ev, i) => (
+                <li
+                  key={ev.id}
+                  id={ev.id}
+                  ref={(el) => {
+                    itemRefs.current[i] = el;
+                  }}
+                  className={`e${i <= activeIdx ? " on" : ""}`}
+                >
+                  <div className="when mono">
+                    <b>{ev.index}</b>
+                    <span>{ev.date}</span>
+                    <span>· {ev.category}</span>
+                    <span>· {ev.reportPage}</span>
+                  </div>
+                  <h3>{ev.title}</h3>
+                  <p>{ev.summary}</p>
+
+                  {ev.subEvents?.length > 0 && (
+                    <div className="e-subs">
+                      {ev.subEvents.map((se) => (
+                        <span key={se.title}>{se.title}</span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="e-media">
+                    {ev.photos.slice(0, 3).map((src, pi) => (
+                      <button
+                        key={src}
+                        type="button"
+                        className="pic"
+                        data-cur="view"
+                        data-cur-text="GALLERY"
+                        onClick={() => openEvent(ev.id, drawerList)}
+                        aria-label={`Open ${ev.title} gallery photo ${pi + 1}`}
+                      >
+                        <img src={src} alt={`${ev.title} — ${pi + 1}`} loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="go"
+                    onClick={() => openEvent(ev.id, drawerList)}
+                  >
+                    Open full dossier &amp; {ev.photos.length} photos →
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
-
-        {/* Samvaad */}
-        <div className="relative rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl p-8 md:p-12 hover:scale-[1.02] transition-transform duration-300">
-          <div className="absolute -inset-[2px] rounded-3xl bg-gradient-to-r from-blue-400 to-blue-600 opacity-30 blur-lg"></div>
-          <h2 className="relative text-3xl md:text-4xl font-bold mb-6 pl-4 border-l-4 border-blue-400">
-            Samvaad 2025
-          </h2>
-          <p className="relative text-base md:text-lg leading-relaxed text-gray-200 mb-8">
-            Samvaad 2025: Business Sustainability Conclave, was an attempt at
-            propagating sustainable and innovative solutions to pressing global
-            challenges, in collaboration with Y20, an official engagement group
-            under G20. The event saw participation from across the country and
-            boasted an attractive prize pool of Rs. 25,000 plus several goodies.
-          </p>
-          <div className="relative flex overflow-x-auto gap-6 pb-4 hide-scrollbar snap-x snap-mandatory">
-            {samvaad.map((img, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 snap-center transform hover:scale-105 hover:-rotate-1 transition duration-300"
-              >
-                <img
-                  src={img}
-                  alt={`Samvaad ${i + 1}`}
-                  className="rounded-2xl shadow-xl w-72 h-48 object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Envirosity */}
-        <div className="relative rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl p-8 md:p-12 hover:scale-[1.02] transition-transform duration-300">
-          <div className="absolute -inset-[2px] rounded-3xl bg-gradient-to-r from-yellow-400 to-yellow-600 opacity-30 blur-lg"></div>
-          <h2 className="relative text-3xl md:text-4xl font-bold mb-6 pl-4 border-l-4 border-yellow-400">
-            Envirosity 5.0
-          </h2>
-          <p className="relative text-base md:text-lg leading-relaxed text-gray-200 mb-8">
-            Every year, we celebrate World Environment Day on 5th June, by
-            hosting our flagship event - ‘Envirosity’. This year, we hosted 4
-            fascinating competitions including a case study competition titled
-            ‘Case-A-Thon’ and a photography competition titled ‘Quarant
-            Clicked’.
-          </p>
-          <div className="relative flex overflow-x-auto gap-6 pb-4 hide-scrollbar snap-x snap-mandatory">
-            {envirosity.map((img, i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 snap-center transform hover:scale-105 hover:-rotate-1 transition duration-300"
-              >
-                <img
-                  src={img}
-                  alt={`Envirosity ${i + 1}`}
-                  className="rounded-2xl shadow-xl w-72 h-48 object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        
-      </div>
-    </div>
+      </section>
+    </>
   );
 };
 

@@ -1,47 +1,73 @@
-import React from "react";
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Outlet,
-} from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import { createBrowserRouter, Outlet, RouterProvider, useLocation } from "react-router-dom";
 import Home from "./Home";
 import About from "./About";
-import Header from "./Header";
-import Team from "./Team";
 import Events from "./Events";
-import Contact from "./Contact"; 
+import Achievements from "./Achievements";
+import Team from "./Team";
+import Contact from "./Contact";
+import Header from "./Header";
 import Footer from "./Footer";
+import { DrawerProvider } from "../context/DrawerContext";
+import { CustomCursor, Preloader, useRevealObserver } from "./ui/MotionPrimitives";
 
+const Layout = () => {
+  const { pathname } = useLocation();
+  const [ready, setReady] = useState(false);
+  const [curtainPhase, setCurtainPhase] = useState("");
 
-const Layout = () => (
-  <div className="w-screen min-h-screen flex flex-col">
-    <Header />
-    <main className="flex-grow">
-      <Outlet />
-    </main>
-    <Footer/>
-  </div>
-);
+  useRevealObserver(`${pathname}-${ready}`);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setCurtainPhase("out");
+    const t = setTimeout(() => setCurtainPhase(""), 650);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (ready) {
+      document.body.classList.add("ready");
+    }
+  }, [ready]);
+
+  return (
+    <DrawerProvider>
+      <div id="top" className={ready ? "ready" : ""}>
+        <Preloader onReady={() => setReady(true)} />
+        <div className={`curtain${curtainPhase ? ` ${curtainPhase}` : ""}`} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <CustomCursor />
+        <Header />
+        <main>
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </DrawerProvider>
+  );
+};
 
 const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
     children: [
-      { index: true, element: <Home /> }, 
+      { index: true, element: <Home /> },
       { path: "about", element: <About /> },
-      { path: "team", element: <Team /> },
       { path: "events", element: <Events /> },
+      { path: "achievements", element: <Achievements /> },
+      { path: "team", element: <Team /> },
       { path: "contact", element: <Contact /> },
     ],
   },
 ]);
 
-
-const Body = () => {
-  return <RouterProvider router={appRouter} />;
-};
+const Body = () => <RouterProvider router={appRouter} />;
 
 export default Body;

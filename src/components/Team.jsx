@@ -1,70 +1,128 @@
-import React, { useState } from "react";
-import TeamCard from "../components/TeamCard";
-import { teamAdministrative, teamSenior } from "./utils/constants";
-import { Faculty, group } from "../assets/image";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { FACULTY_ADVISORS, SENIOR_COUNCIL } from "../data/sceeData";
+import { ConstellationCanvas, Counter, SplitText } from "./ui/MotionPrimitives";
+
+const WINGS = ["All", "Executive", "Operations", "Content & PR", "Research"];
 
 const Team = () => {
+  const [wing, setWing] = useState("All");
+
+  const visible =
+    wing === "All"
+      ? SENIOR_COUNCIL
+      : SENIOR_COUNCIL.filter((m) => m.wing === wing);
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center text-white overflow-hidden">
-      {/* Background Image with Overlay */}
-      <img
-        src={group}
-        alt="Background"
-        className="fixed inset-0 w-full h-full object-cover z-0 scale-110 brightness-75"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black/95 z-0"></div>
-
-      {/* Page Heading */}
-      <div className="relative z-10 flex flex-col items-center justify-center lg:h-[60vh] text-center px-6">
-        <h2 className="text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text lg:text-8xl md:text-6xl sm:text-4xl font-extrabold tracking-wide drop-shadow-[0_8px_30px_rgba(0,0,0,0.9)]">
-          OUR TEAM
-        </h2>
-        <p className="mt-6 text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed">
-          Meet the passionate individuals driving innovation, creativity, and
-          leadership in SCEE.
-        </p>
-      </div>
-
-      {/* Faculty Advisor Section */}
-      <div className="relative z-10 flex flex-col items-center mt-10 text-center">
-        <img
-          src={Faculty}
-          alt="Faculty Advisor"
-          className="w-40 h-40 object-cover rounded-full border-4 border-cyan-400 shadow-xl"
-        />
-        <h1 className="mt-4 text-2xl font-bold text-white">
-          Prof. Amit Kumar Srivastava
-        </h1>
-        <p className="text-lg text-gray-300">Faculty Advisor, SCEE - DTU</p>
-      </div>
-
-      {/* Team Section */}
-      <div className="relative z-10 w-full py-16 flex flex-col items-center px-6">
-          <>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-center mb-14 
-              bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
-              Adminstrative Council 
-            </h1>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14 max-w-7xl w-full">
-              {teamSenior.map((member, index) => (
-                <div
-                  key={index}
-                  className="group relative transform transition-all duration-500 hover:scale-105 hover:-translate-y-3"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/20 via-purple-500/20 to-pink-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                  <TeamCard
-                    img={member.photo}
-                    name={member.name}
-                    role={member.position}
-                    className="relative bg-white/10 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20 group-hover:border-cyan-400/50 transition duration-500 p-4"
-                  />
-                </div>
-              ))}
+    <>
+      <header className="ph" style={{ "--g1": "rgba(126, 168, 146, 0.28)" }}>
+        <ConstellationCanvas count={110} color="201,169,110" />
+        <div className="glow" aria-hidden="true" />
+        <div className="wrap ph-grid">
+          <div>
+            <div className="crumb mono rv">
+              <Link to="/">Home</Link>
+              <span>/</span>
+              <span>Council</span>
             </div>
-          </>
-      </div>
-    </div>
+            <h1>
+              <SplitText text="Faculty &" accent="council." />
+            </h1>
+            <div className="meta">
+              <p className="rv d2">
+                The faculty advisors and senior council office-bearers guiding SCEE-DTU
+                through the 2025–26 academic session.
+              </p>
+              <div className="cnt rv d3">
+                <div>
+                  <Counter value={FACULTY_ADVISORS.length} />
+                  <span className="mono">Faculty advisors</span>
+                </div>
+                <div>
+                  <Counter value={SENIOR_COUNCIL.length} />
+                  <span className="mono">Senior council</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="pv rv d2" aria-hidden="true">
+            <img src="/media/campus/scee-group.jpg" alt="" />
+          </div>
+        </div>
+      </header>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="lab mono">
+            01 <b>/</b> Faculty Advisory
+          </div>
+          <div className="faculty-grid">
+            {FACULTY_ADVISORS.map((f) => (
+              <article className="faculty-card rv" key={f.name}>
+                <img src={f.photo} alt={f.name} />
+                <div>
+                  <div className="pos">{f.role}</div>
+                  <h3>{f.name}</h3>
+                  <p style={{ color: "var(--ink-soft)", marginBottom: 8 }}>
+                    {f.department}
+                  </p>
+                  <p>{f.note}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="sh" style={{ marginBottom: 24 }}>
+            <div>
+              <div className="lab mono">
+                02 <b>/</b> Senior Council · 2025–26
+              </div>
+              <h2>
+                <SplitText text="Stewards of the" accent="society." />
+              </h2>
+            </div>
+            <p className="rv">
+              Office-bearers across executive leadership, finance, corporate affairs,
+              logistics, content, design, and research activities.
+            </p>
+          </div>
+
+          <div className="filt stk" role="group" aria-label="Filter senior council by wing">
+            {WINGS.map((w) => {
+              const count =
+                w === "All"
+                  ? SENIOR_COUNCIL.length
+                  : SENIOR_COUNCIL.filter((m) => m.wing === w).length;
+              return (
+                <button
+                  key={w}
+                  type="button"
+                  aria-pressed={wing === w}
+                  onClick={() => setWing(w)}
+                >
+                  {w}
+                  <sup>{count}</sup>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="council-grid">
+            {visible.map((member) => (
+              <article className="member-card" key={`${member.name}-${member.position}`}>
+                <div className="im">
+                  <img src={member.photo} alt={member.name} loading="lazy" />
+                </div>
+                <div className="info">
+                  <h3>{member.name}</h3>
+                  <div className="pos">{member.position}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 
