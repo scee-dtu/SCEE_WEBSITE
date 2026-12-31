@@ -512,6 +512,33 @@ const Home = () => {
 
             <TiltWrap strength={4} className="door d3 rv d2">
               <Link
+                to="/newsletters"
+                data-cur="view"
+                data-cur-text="OPEN"
+                style={{ display: "contents" }}
+              >
+                <div className="bgi">
+                  <img src="/media/newsletters/manthan-dec-2026-roads.jpg" alt="" />
+                  <img src="/media/newsletters/manthan-oct-2026-economics.jpg" alt="" />
+                  <img src="/media/newsletters/manthan-jun-2026-resilient.jpg" alt="" />
+                </div>
+                <div className="top">
+                  <span className="num">{NEWSLETTERS.length}</span>
+                  <span className="go">→</span>
+                </div>
+                <div>
+                  <span className="mono gold">Publications</span>
+                  <h3>Newsletters</h3>
+                  <p>
+                    Manthan Vol. 1 to Vol. 10 — read online or download every edition from
+                    July 2025 to December 2026.
+                  </p>
+                </div>
+              </Link>
+            </TiltWrap>
+
+            <TiltWrap strength={4} className="door d4 rv d3">
+              <Link
                 to="/team"
                 data-cur="view"
                 data-cur-text="OPEN"
@@ -534,33 +561,6 @@ const Home = () => {
                   <p>
                     Faculty advisors and the fifteen senior council office-bearers for
                     2026–27.
-                  </p>
-                </div>
-              </Link>
-            </TiltWrap>
-
-            <TiltWrap strength={4} className="door d4 rv d3">
-              <Link
-                to="/newsletters"
-                data-cur="view"
-                data-cur-text="OPEN"
-                style={{ display: "contents" }}
-              >
-                <div className="bgi">
-                  <img src="/media/newsletters/manthan-dec-2026-roads.jpg" alt="" />
-                  <img src="/media/newsletters/manthan-oct-2026-economics.jpg" alt="" />
-                  <img src="/media/newsletters/manthan-jun-2026-resilient.jpg" alt="" />
-                </div>
-                <div className="top">
-                  <span className="num">{NEWSLETTERS.length}</span>
-                  <span className="go">→</span>
-                </div>
-                <div>
-                  <span className="mono gold">Publications</span>
-                  <h3>Newsletters</h3>
-                  <p>
-                    Manthan Vol. 1 to Vol. 10 — read online or download every edition from
-                    July 2025 to December 2026.
                   </p>
                 </div>
               </Link>
