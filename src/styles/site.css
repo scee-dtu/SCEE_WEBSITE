@@ -837,6 +837,68 @@ button:focus-visible {
   font-size: 14px;
 }
 
+.org-mark.org-photo {
+  overflow: hidden;
+  padding: 0;
+  display: block;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.org-mark.org-logo {
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.org-mark.org-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.org-mark.org-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .org-mark.org-photo img {
+  transform: scale(1.12);
+}
+
+/* Shared-element morph expanding thumbnail logo into dossier photo */
+.morph-fly {
+  position: fixed;
+  z-index: 950;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  transition:
+    top 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+  opacity: 1;
+}
+
+.morph-fly.fading {
+  opacity: 0;
+}
+
+.morph-fly img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* Tag Pills */
 .tg {
   display: flex;
@@ -3973,4 +4035,261 @@ body:has(.dr.on) .civi-wake {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
+}
+
+
+/* ==========================================================================
+   NEWSLETTERS · MANTHAN ARCHIVE
+   ========================================================================== */
+.nl-featured {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  border: 1px solid var(--line2);
+  background:
+    radial-gradient(600px circle at 100% 0%, color-mix(in srgb, var(--a, var(--gold)) 14%, transparent), transparent 65%),
+    rgba(255, 255, 255, 0.025);
+  align-items: center;
+}
+
+.nl-feat-cover {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  aspect-ratio: 3 / 4;
+  background: #0d1016;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.nl-feat-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.65s var(--ease);
+}
+
+.nl-feat-cover:hover img {
+  transform: scale(1.03);
+}
+
+.nl-feat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.nl-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--a, var(--gold));
+}
+
+.nl-feat-body h2 {
+  font-size: clamp(28px, 3.6vw, 48px);
+  line-height: 1.08;
+  margin: 0;
+}
+
+.nl-feat-body p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 60ch;
+  margin: 0;
+}
+
+.nl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nl-tags span {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.nl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.nl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.nl-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.nl-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--a, var(--gold)) 50%, var(--line2));
+}
+
+.nl-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #0d1016;
+  border-bottom: 1px solid var(--line);
+}
+
+.nl-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s var(--ease);
+}
+
+.nl-card:hover .nl-cover img {
+  transform: scale(1.04);
+}
+
+.nl-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(9, 12, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+  backdrop-filter: blur(10px);
+}
+
+.nl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 22px;
+  flex: 1;
+}
+
+.nl-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.nl-body h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.nl-body p {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  margin: 0;
+  flex: 1;
+}
+
+.nl-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.nl-card-actions .btn {
+  padding: 9px 16px;
+  font-size: 12.5px;
+}
+
+.nl-ext {
+  margin-left: auto;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+.nl-ext:hover {
+  text-decoration: underline;
+}
+
+.nl-drive {
+  margin-top: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 24px;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.nl-drive h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  margin: 0 0 8px;
+}
+
+.nl-drive p {
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 58ch;
+  line-height: 1.65;
+}
+
+@media (max-width: 1024px) {
+  .nl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nl-featured {
+    grid-template-columns: 1fr;
+  }
+  .nl-grid {
+    grid-template-columns: 1fr;
+  }
+  .nl-ext {
+    margin-left: 0;
+  }
 }

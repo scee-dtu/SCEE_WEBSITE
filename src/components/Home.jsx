@@ -305,7 +305,9 @@ const Home = () => {
           <div className="tr">
             {PARTNER_MARKS.map((p) => (
               <span className="it" key={p.code}>
-                <span className="org-mark">{p.code}</span>
+                <span className={`org-mark${p.logo ? " org-logo" : ""}`}>
+                  {p.logo ? <img src={p.logo} alt={p.name} loading="lazy" /> : p.code}
+                </span>
                 {p.name}
               </span>
             ))}
@@ -313,7 +315,9 @@ const Home = () => {
           <div className="tr" aria-hidden="true">
             {PARTNER_MARKS.map((p) => (
               <span className="it" key={`dup-${p.code}`}>
-                <span className="org-mark">{p.code}</span>
+                <span className={`org-mark${p.logo ? " org-logo" : ""}`}>
+                  {p.logo ? <img src={p.logo} alt="" loading="lazy" /> : p.code}
+                </span>
                 {p.name}
               </span>
             ))}
@@ -327,7 +331,9 @@ const Home = () => {
           <div className="tr">
             {INSTITUTION_MARKS.map((m) => (
               <span className="it" key={m.code}>
-                <span className="org-mark">{m.code}</span>
+                <span className={`org-mark${m.logo ? " org-logo" : ""}`}>
+                  {m.logo ? <img src={m.logo} alt={m.name} loading="lazy" /> : m.code}
+                </span>
                 {m.name}
               </span>
             ))}
@@ -335,7 +341,9 @@ const Home = () => {
           <div className="tr" aria-hidden="true">
             {INSTITUTION_MARKS.map((m) => (
               <span className="it" key={`dup-${m.code}`}>
-                <span className="org-mark">{m.code}</span>
+                <span className={`org-mark${m.logo ? " org-logo" : ""}`}>
+                  {m.logo ? <img src={m.logo} alt="" loading="lazy" /> : m.code}
+                </span>
                 {m.name}
               </span>
             ))}
@@ -560,10 +568,16 @@ const Home = () => {
               style={{ "--k": "#c9a96e" }}
               data-cur="view"
               data-cur-text="READ"
-              onClick={() => openEvent(aarambh.id, eventList)}
+              onClick={(e) => {
+                const thumb = e.currentTarget.querySelector(".org-photo");
+                const rect = thumb ? thumb.getBoundingClientRect() : null;
+                openEvent(aarambh.id, eventList, rect ? { rect, src: aarambh.cover } : null);
+              }}
             >
               <div className="top">
-                <div className="org-mark lg">{aarambh.code}</div>
+                <div className="org-mark org-photo lg">
+                  <img src={aarambh.cover} alt={aarambh.title} loading="lazy" />
+                </div>
                 <div className="meta">
                   <em>{aarambh.badge} · Invictus ’26</em>
                   {aarambh.date}
@@ -602,10 +616,16 @@ const Home = () => {
                   style={{ "--k": ev.accent }}
                   data-cur="view"
                   data-cur-text="READ"
-                  onClick={() => openEvent(ev.id, eventList)}
+                  onClick={(e) => {
+                    const thumb = e.currentTarget.querySelector(".org-photo");
+                    const rect = thumb ? thumb.getBoundingClientRect() : null;
+                    openEvent(ev.id, eventList, rect ? { rect, src: ev.cover } : null);
+                  }}
                 >
                   <div className="top">
-                    <div className="org-mark">{ev.code}</div>
+                    <div className="org-mark org-photo">
+                      <img src={ev.cover} alt={ev.title} loading="lazy" />
+                    </div>
                     <div className="meta">
                       <em>{ev.badge}</em>
                       {ev.date}
@@ -723,7 +743,9 @@ const Home = () => {
                   style={{ "--k": c.accent }}
                   onClick={() => openEvent(c.eventId, eventList)}
                 >
-                  <div className="org-mark">{c.code}</div>
+                  <div className={`org-mark${c.logo ? " org-logo" : ""}`}>
+                    {c.logo ? <img src={c.logo} alt={c.partner} loading="lazy" /> : c.code}
+                  </div>
                   <div>
                     <span className="chip mono">{c.category}</span>
                     <h3>{c.partner}</h3>
